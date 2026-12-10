@@ -1,0 +1,20 @@
+{
+  "name": "microsoft-app",
+  "version": "1.0.0",
+  "description": "Dashboard of unread Outlook email and outstanding Teams assignments, with a daily push reminder.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/graph.js && node --check src/store.js && node --check public/app.js && node --check public/sw.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@azure/msal-node": "^2.16.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-session": "^1.18.1",
+    "node-cron": "^3.0.3",
+    "web-push": "^3.6.7"
+  }
+}

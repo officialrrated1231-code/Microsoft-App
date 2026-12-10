@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Inbox &amp; Assignments</title>
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/icon.svg" alt="" width="28" height="28" />
+      <span>Inbox &amp; Assignments</span>
+    </div>
+    <div class="actions" id="userActions" hidden>
+      <span class="who" id="who"></span>
+      <button class="btn ghost" id="refreshBtn" title="Refresh">↻</button>
+      <a class="btn ghost" href="/auth/signout">Sign out</a>
+    </div>
+  </header>
+
+  <main id="signedOut" class="hero" hidden>
+    <h1>Everything due, nothing already done.</h1>
+    <p>Sign in with your Microsoft school or work account to see your unread Outlook email and the Teams assignments you haven't turned in.</p>
+    <a class="btn primary big" href="/auth/signin">
+      <svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+      Sign in with Microsoft
+    </a>
+  </main>
+
+  <main id="signedIn" hidden>
+    <section class="notify" id="notifyBar" hidden>
+      <div>
+        <strong>Daily assignment reminder</strong>
+        <span id="notifyText">Get one notification a day listing what's still due.</span>
+      </div>
+      <div class="notify-actions">
+        <button class="btn primary" id="enablePush">Turn on</button>
+        <button class="btn ghost" id="testPush" hidden>Send test</button>
+        <button class="btn ghost" id="disablePush" hidden>Turn off</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Assignments <span class="count" id="assignCount">–</span></h2>
+          <span class="hint">Disappear once turned in</span>
+        </div>
+        <ul class="list" id="assignments"><li class="empty">Loading…</li></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Unread email <span class="count" id="emailCount">–</span></h2>
+          <span class="hint">Disappear once read</span>
+        </div>
+        <ul class="list" id="emails"><li class="empty">Loading…</li></ul>
+      </section>
+    </div>
+    <p class="updated" id="updated"></p>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,20 +1,18 @@
 {
   "name": "microsoft-app",
-  "version": "1.0.0",
-  "description": "Dashboard of unread Outlook email and outstanding Teams assignments, with a daily push reminder.",
-  "main": "src/server.js",
-  "type": "commonjs",
+  "version": "2.0.0",
+  "private": true,
+  "description": "GitHub Pages dashboard of unread Outlook email and outstanding Teams assignments, with a daily push reminder sent by GitHub Actions.",
   "scripts": {
-    "start": "node src/server.js",
-    "check": "node --check src/server.js && node --check src/graph.js && node --check src/store.js && node --check public/app.js && node --check public/sw.js"
+    "vendor": "cp node_modules/@azure/msal-browser/lib/msal-browser.min.js node_modules/@azure/msal-browser/lib/redirect-bridge/msal-redirect-bridge.min.js site/vendor/",
+    "serve": "npx --yes http-server site -p 8080 -c-1",
+    "remind": "node scripts/send-reminder.js",
+    "check": "node --check site/app.js && node --check site/sw.js && node --check site/config.js && node --check scripts/send-reminder.js"
   },
-  "engines": { "node": ">=18" },
   "dependencies": {
-    "@azure/msal-node": "^2.16.2",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.1",
-    "express-session": "^1.18.1",
-    "node-cron": "^3.0.3",
     "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@azure/msal-browser": "^5.31.1"
   }
 }

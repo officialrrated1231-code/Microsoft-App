@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Setup: push notification keys</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    main { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+    pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; white-space: pre-wrap; word-break: break-all; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Push notification keys</h1>
+    <p>This makes the key pair the daily reminder uses to sign notifications. It runs entirely in your browser; nothing is sent anywhere.</p>
+    <p><button class="btn primary" id="gen">Generate keys</button></p>
+    <div id="out" hidden>
+      <ol>
+        <li>Put the <strong>public key</strong> in <code>site/config.js</code> as <code>vapidPublicKey</code>, and also save it as the repository secret <code>VAPID_PUBLIC_KEY</code>.
+          <pre id="pub"></pre></li>
+        <li>Save the <strong>private key</strong> as the repository secret <code>VAPID_PRIVATE_KEY</code>. Don't put it in any file.
+          <pre id="priv"></pre></li>
+      </ol>
+      <p>Repository secrets: GitHub → your repo → <strong>Settings → Secrets and variables → Actions → New repository secret</strong>.</p>
+    </div>
+    <p><a href="./">← Back to the app</a></p>
+  </main>
+  <script>
+    const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    document.getElementById('gen').onclick = async () => {
+      const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);
+      document.getElementById('pub').textContent = b64url(await crypto.subtle.exportKey('raw', kp.publicKey));
+      document.getElementById('priv').textContent = (await crypto.subtle.exportKey('jwk', kp.privateKey)).d;
+      document.getElementById('out').hidden = false;
+    };
+  </script>
+</body>
+</html>

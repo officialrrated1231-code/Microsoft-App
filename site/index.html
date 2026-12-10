@@ -5,32 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Inbox &amp; Assignments</title>
   <meta name="theme-color" content="#0f1115" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="top">
     <div class="brand">
-      <img src="/icon.svg" alt="" width="28" height="28" />
+      <img src="icon.svg" alt="" width="28" height="28" />
       <span>Inbox &amp; Assignments</span>
     </div>
     <div class="actions" id="userActions" hidden>
       <span class="who" id="who"></span>
       <button class="btn ghost" id="refreshBtn" title="Refresh">↻</button>
-      <a class="btn ghost" href="/auth/signout">Sign out</a>
+      <button class="btn ghost" id="signOutBtn">Sign out</button>
     </div>
   </header>
+
+  <main id="notConfigured" class="hero" hidden>
+    <h1>Almost ready</h1>
+    <p>Add your Azure app's client ID to <code>site/config.js</code>, then push. The README walks you through it.</p>
+  </main>
 
   <main id="signedOut" class="hero" hidden>
     <h1>Everything due, nothing already done.</h1>
     <p>Sign in with your Microsoft school or work account to see your unread Outlook email and the Teams assignments you haven't turned in.</p>
-    <a class="btn primary big" href="/auth/signin">
+    <button class="btn primary big" id="signInBtn">
       <svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
       Sign in with Microsoft
-    </a>
+    </button>
+    <p class="error" id="signInError" hidden></p>
   </main>
 
   <main id="signedIn" hidden>
@@ -41,9 +47,14 @@
       </div>
       <div class="notify-actions">
         <button class="btn primary" id="enablePush">Turn on</button>
-        <button class="btn ghost" id="testPush" hidden>Send test</button>
+        <button class="btn ghost" id="testPush" hidden>Preview</button>
+        <button class="btn ghost" id="copySub" hidden>Copy device code</button>
         <button class="btn ghost" id="disablePush" hidden>Turn off</button>
       </div>
+      <details class="sub-help" id="subHelp" hidden>
+        <summary>Finish setup: give this device to the daily reminder</summary>
+        <p>Click <strong>Copy device code</strong>, then in GitHub open <strong>Settings → Secrets and variables → Actions</strong> and save it as the secret <code>PUSH_SUBSCRIPTIONS</code>. For several devices, put each code on its own line in that one secret. You only do this once per device.</p>
+      </details>
     </section>
 
     <div class="grid">
@@ -67,6 +78,8 @@
   </main>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="/app.js"></script>
+  <script src="vendor/msal-browser.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

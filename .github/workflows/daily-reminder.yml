@@ -1,0 +1,26 @@
+name: Daily assignment reminder
+
+on:
+  schedule:
+    # GitHub uses UTC. 13:00 UTC = 8:00 AM Eastern in winter (9:00 AM in summer).
+    # GitHub can run scheduled jobs a few minutes late.
+    - cron: '0 13 * * *'
+  workflow_dispatch: # lets you send one now from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --omit=dev web-push@3
+      - run: node scripts/send-reminder.js
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}

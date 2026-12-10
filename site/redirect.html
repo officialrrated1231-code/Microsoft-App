@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Signing in…</title>
+</head>
+<body>
+  <!-- Microsoft sends you back here after sign-in; this hands the result to the app. -->
+  <script src="vendor/msal-redirect-bridge.min.js"></script>
+  <script>
+    msalRedirectBridge.broadcastResponseToMainFrame().catch(function (e) {
+      document.body.textContent = 'Sign-in failed: ' + e.message;
+    });
+  </script>
+</body>
+</html>
